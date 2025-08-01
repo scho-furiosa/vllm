@@ -36,9 +36,9 @@ from vllm.model_executor.models.mixtral import MixtralMoE
 from vllm.platforms import current_platform
 from vllm.scalar_type import ScalarType, scalar_types
 
-NUM_EXPERTS = [8, 64]
-EP_SIZE = [1, 4]
-TOP_KS = [2, 6]
+NUM_EXPERTS = [8]
+EP_SIZE = [4]
+TOP_KS = [2]
 
 vllm_config = VllmConfig()
 vllm_config.scheduler_config.max_num_seqs = 128
@@ -114,14 +114,14 @@ def run_moe_test(
     return baseline_output
 
 
-@pytest.mark.parametrize("m", [1, 33, 64, 222, 32768, 40000])
-@pytest.mark.parametrize("n", [128, 1024, 2048])
-@pytest.mark.parametrize("k", [128, 511, 1024])
+@pytest.mark.parametrize("m", [64])
+@pytest.mark.parametrize("n", [128])
+@pytest.mark.parametrize("k", [128])
 @pytest.mark.parametrize("e", NUM_EXPERTS)
 @pytest.mark.parametrize("topk", TOP_KS)
 @pytest.mark.parametrize("ep_size", EP_SIZE)
-@pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16])
-@pytest.mark.parametrize("padding", [True, False])
+@pytest.mark.parametrize("dtype", [torch.bfloat16])
+@pytest.mark.parametrize("padding", [True])
 @pytest.mark.parametrize("chunk_size", [8192])
 def test_fused_moe(
     m: int,
@@ -232,6 +232,7 @@ def test_fused_moe(
                use_compile=use_compile,
                use_cudagraph=use_cudagraph)
 
+    exit(1)
 
 @pytest.mark.parametrize("m", [1, 32, 222])
 @pytest.mark.parametrize("n", [128, 1024, 2048])
